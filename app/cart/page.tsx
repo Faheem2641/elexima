@@ -2,12 +2,12 @@
 
 import Header from "@/components/header"
 import Image from "next/image"
-import { useMemo } from "react"
+import { useMemo, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { products } from "@/lib/products"
 import { Button } from "@/components/ui/button"
 
-export default function CartPage() {
+function CartContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
 
@@ -84,6 +84,14 @@ export default function CartPage() {
         </div>
       </main>
     </div>
+  )
+}
+
+export default function CartPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#080f1a] flex items-center justify-center"><div className="text-white">Loading...</div></div>}>
+      <CartContent />
+    </Suspense>
   )
 }
 
